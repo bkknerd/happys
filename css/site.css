@@ -172,3 +172,18 @@ input[type=email]{flex:1 1 220px;font-family:inherit;font-size:17px;padding:14px
 /* inside the CMS preview pane: no scroll-in animation, so edits show straight away */
 .cms-preview .rv{opacity:1;transform:none;transition:none}
 .cms-preview #cur{display:none}
+
+/* mobile menu: the happy face replaces the inline links */
+.nav-face{display:none}
+@media(max-width:600px){
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:4px 5vw 12px;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+nav.open ul{display:flex}
+nav ul li+li{border-top:1.5px solid var(--line)}
+nav ul a.l{display:block;padding:15px 0;font-size:16px}
+nav ul a.l::after{bottom:8px}
+.nav-face{display:block;width:46px;height:46px;margin-right:-4px;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-face svg{display:block;width:100%;height:100%;transition:transform .25s}
+.nav-face:active svg,nav.open .nav-face svg{transform:rotate(-12deg) scale(1.1)}
+.nav-face:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
+}
+@media(prefers-reduced-motion:reduce){.nav-face svg{transition:none}}

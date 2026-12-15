@@ -75,12 +75,13 @@
 
 <nav>
   <a class="logo" href="#top" aria-label="happy’s home"><svg class="lg nv" viewBox="-4 -4 510 276" role="img" aria-label="happy’s — feel good"><use href="#logo"/></svg></a>
-  <ul>
+  <ul id="nav-links">
     <li><a class="l mono" href="#menu">menu</a></li>
     <li><a class="l mono" href="https://happysnc.com/events.html">events</a></li>
     <li><a class="l mono" href="#reviews">reviews</a></li>
     <li><a class="l mono" href="#visit">visit</a></li>
   </ul>
+  <button class="nav-face" type="button" aria-label="menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-yellow"/></svg></button>
 </nav>
 
 <header class="hero" id="top">
@@ -488,6 +489,16 @@
     document.addEventListener('mouseup',function(){cur.classList.remove('dn')});
     (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})();
   }
+})();
+</script>
+<script>
+/* mobile menu: the happy face opens and closes the nav links */
+(function(){var n=document.querySelector('nav'),b=n&&n.querySelector('.nav-face');if(!b)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'))});
+n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('ul a'))set(false)});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();
 </script>
 </body>
