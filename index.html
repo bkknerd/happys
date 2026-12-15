@@ -77,7 +77,7 @@
   <a class="logo" href="#top" aria-label="happy’s home"><svg class="lg nv" viewBox="-4 -4 510 276" role="img" aria-label="happy’s — feel good"><use href="#logo"/></svg></a>
   <ul>
     <li><a class="l mono" href="#menu">menu</a></li>
-    <li><a class="l mono" href="#events">events</a></li>
+    <li><a class="l mono" href="https://happysnc.com/events.html">events</a></li>
     <li><a class="l mono" href="#reviews">reviews</a></li>
     <li><a class="l mono" href="#visit">visit</a></li>
   </ul>
@@ -380,7 +380,7 @@
       var L=lineup(x);
       return '<article class="ev rv'+(L.indexOf('<ul')>-1?' has-lineup':'')+(x.poster&&!x.solo?' has-poster':'')+(x.solo?' solo-flyer':'')+'" style="--c:'+col(x.color)+'">'+(x.label?'<p class="mono">'+esc(x.label)+'</p>':'')+'<h3>'+esc(x.title)+'</h3>'+(x.body?'<p>'+br(x.body)+'</p>':'')+L+
         (x.button_text&&x.button_link?'<a class="btn" href="'+esc(x.button_link)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(x.button_text)+'</a>':'')+(x.solo?poster(x,' in-card'):'')+'</article>'}).join('')+posters;
-    var none=!(e.items||[]).length;$('#events').hidden=none;$$('nav a[href="#events"]').forEach(function(a){a.parentNode.hidden=none});
+    var none=!(e.items||[]).length;$('#events').hidden=none;$$('nav a[href$="events.html"]').forEach(function(a){a.parentNode.hidden=none});
   }
 
   /* reviews */

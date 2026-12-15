@@ -177,7 +177,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
     else if(/share\\.google|google\\.com\\/maps\\/place|g\\.page/.test(h))send('google_profile_click',p);
     else if(h.indexOf('yelp.com')>-1)send('yelp_click',p);
     else if(h.indexOf('facebook.com')>-1)send('facebook_click',p);
-    else if(/#events$/.test(h)){p.source_page=location.pathname;send('events_nav_click',p)}
+    else if(/#events$/.test(h)||(a.closest('nav')&&/events\\.html/.test(h))){p.source_page=location.pathname;send('events_nav_click',p)}
     else if(/events\\.html/.test(h)){p.source_page=location.pathname;send('book_event_click',p)}
     else if(a.closest('#chips'))send('menu_filter',{category:txt(a).toLowerCase()});
   },true);
