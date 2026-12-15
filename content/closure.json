@@ -1,11 +1,11 @@
 {
   "show": true,
   "kind": "holiday",
-  "theme": "thanksgiving",
+  "theme": "christmas",
   "dates": [
     {
       "starts": "",
-      "reopens": "2026-11-27T16:00"
+      "reopens": "2026-12-26T13:00"
     }
   ],
   "headline": "",
