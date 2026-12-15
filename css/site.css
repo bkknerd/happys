@@ -182,8 +182,8 @@ nav ul li+li{border-top:1.5px solid var(--line)}
 nav ul a.l{display:block;padding:15px 0;font-size:16px}
 nav ul a.l::after{bottom:8px}
 .nav-face{display:block;width:46px;height:46px;margin-right:-4px;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.nav-face svg{display:block;width:100%;height:100%;transition:transform .25s}
-.nav-face:active svg,nav.open .nav-face svg{transform:rotate(-12deg) scale(1.1)}
+.nav-face img{display:block;height:44px;width:auto;margin:0 auto;transform-origin:50% 20%;transition:transform .25s}
+.nav-face:active img,nav.open .nav-face img{transform:rotate(-10deg) scale(1.08)}
 .nav-face:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
 }
-@media(prefers-reduced-motion:reduce){.nav-face svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.nav-face img{transition:none}}
